@@ -6,6 +6,8 @@ on:
   pull_request:
   workflow_dispatch:
 permissions: { contents: read }
+# Un nouvel envoi remplace les essais du précédent
+concurrency: { group: "construire-${{ github.ref }}", cancel-in-progress: true }
 
 jobs:
   tests:
