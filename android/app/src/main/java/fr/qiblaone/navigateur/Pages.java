@@ -18,7 +18,7 @@ import java.util.Set;
 
 /** Sert les pages qibla:// embarquées dans l'application, à l'adresse https://page.qibla.invalid/ (domaine qui ne peut pas exister sur Internet). */
 final class Pages {
-    static final String DOMAINE = ".qibla.invalid";
+    static final String DOMAINE = ".qibla.invalid", SCHEMA = "qibla://";
     static final String CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https: http:; connect-src 'self' https://www.mp3quran.net; media-src 'self' https://cdn.mp3quran.net; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
     private static final Set<String> PAGES = new HashSet<>(Arrays.asList("accueil", "coran", "priere", "qibla", "tasbih", "invocations", "reglages", "bibliotheque", "bloque", "erreur"));
     private static final Map<String, String> TYPES = new HashMap<>();
@@ -26,8 +26,8 @@ final class Pages {
 
     static boolean interne(String url) { if (url == null || !url.startsWith("https://")) return false; String h = Uri.parse(url).getHost(); return h != null && h.endsWith(DOMAINE); }
     static String versWeb(String url) {
-        if (!url.startsWith("qibla://")) return url;
-        String s = url.substring(7); int i = 0; while (i < s.length() && "/?#".indexOf(s.charAt(i)) < 0) i++;
+        if (!url.startsWith(SCHEMA)) return url;
+        String s = url.substring(SCHEMA.length()); int i = 0; while (i < s.length() && "/?#".indexOf(s.charAt(i)) < 0) i++;
         String page = s.substring(0, i), reste = s.substring(i); if (!PAGES.contains(page)) page = "accueil";
         return "https://" + page + DOMAINE + (reste.startsWith("/") ? reste : "/" + reste);
     }

@@ -63,6 +63,8 @@ jobs:
         env: { CLE: '${{ secrets.QIBLA_CLE }}', MDP: '${{ secrets.QIBLA_CLE_MDP }}' }
       - run: ./gradlew --no-daemon lintRelease assembleRelease
         working-directory: android
+      - name: Tests Java
+        run: npm run test:java
       - run: mv android/app/build/outputs/apk/release/app-release.apk "Qibla-One-$(node -p "require('./package.json').version")-android.apk"
       - uses: actions/upload-artifact@v4
         with: { name: qibla-android, path: 'Qibla-One-*-android.apk' }

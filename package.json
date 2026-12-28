@@ -21,7 +21,8 @@
     "icones": "node scripts/icones.js",
     "web": "node scripts/web.js",
     "test:web": "node test/web.js",
-    "test:iphone": "node test/iphone.js"
+    "test:iphone": "node test/iphone.js",
+    "test:java": "node scripts/test-java.js"
   },
   "dependencies": {
     "adhan": "^4.4.6"
