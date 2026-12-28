@@ -9,7 +9,7 @@ permissions: { contents: read }
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run mobile
-      - run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium webkit
+      - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium webkit
       - run: npm run test:mobile
       - run: npm run web && npm run test:web
       - name: Moteur de Safari, écran d’iPhone
@@ -31,7 +31,7 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, script: 'dist:win', fichier: 'dist/*.zip' }
-          - { os: ubuntu-latest, script: 'dist:linux', fichier: 'dist/*.AppImage' }
+          - { os: ubuntu-24.04, script: 'dist:linux', fichier: 'dist/*.AppImage' }
           - { os: macos-latest, script: 'dist:mac', fichier: 'dist/*.dmg' }
     runs-on: ${{ matrix.os }}
     steps:
@@ -46,7 +46,7 @@ jobs:
 
   android:
     needs: tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -68,8 +68,7 @@ jobs:
         with: { name: qibla-android, path: 'Qibla-One-*-android.apk' }
 
   essai-android:
-    needs: tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy: { fail-fast: false, matrix: { api: [31, 34, 36] } }
     steps:
       - uses: actions/checkout@v4
@@ -99,7 +98,6 @@ jobs:
 
   # Vrai Safari, dans le simulateur d'iPhone d'Apple
   essai-iphone:
-    needs: tests
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -116,7 +114,7 @@ jobs:
   site:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.page.outputs.page_url }}' }
     concurrency: { group: pages }
@@ -133,7 +131,7 @@ jobs:
   publier:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [pc, android]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions: { contents: write }
     steps:
       - uses: actions/download-artifact@v4
