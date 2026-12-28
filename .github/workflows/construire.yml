@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
+        with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci && npm run mobile
       # Facultatif : avec les secrets QIBLA_CLE (fichier .jks en base64) et QIBLA_CLE_MDP, l'APK est signé avec votre clé
       - run: |
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
+        with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci && npm run mobile
       - run: ./gradlew --no-daemon assembleDebug
         working-directory: android

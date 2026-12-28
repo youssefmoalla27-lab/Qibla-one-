@@ -45,7 +45,8 @@ public class Rappels extends BroadcastReceiver {
 
     static void programmer(Context c) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
-        PendingIntent pi = PendingIntent.getBroadcast(c, 1, new Intent(c, Rappels.class).setAction(ALARME), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        // Prioritaire : sinon l'alerte attend derrière les messages d'arrière-plan des autres applications
+        PendingIntent pi = PendingIntent.getBroadcast(c, 1, new Intent(c, Rappels.class).setAction(ALARME).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         am.cancel(pi);
         JSONArray l = lire(c).optJSONArray("list"); if (l == null) return;
         long now = System.currentTimeMillis();
