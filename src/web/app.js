@@ -8,7 +8,7 @@ function look(l) { root.dataset.phase = l.phase; root.dataset.mode = l.mode; con
 look(ciel);
 const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), installee = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 
-const store = (k, empty) => { const v = get(k); const o = { data: Array.isArray(empty) ? v || empty : merge(structuredClone(empty), v), save: () => put(k, o.data) }; return o; };
+const store = (k, empty) => { const v = get(k); const o = { data: Array.isArray(empty) ? v || empty : merge(JSON.parse(JSON.stringify(empty)), v), save: () => put(k, o.data) }; return o; };
 const db = { settings: store('reglages', DEFAULTS), history: store('historique', []), bookmarks: store('favoris', []), tracker: store('suivi', {}) };
 // Au premier lancement, une courte liste suffit pour deviner la ville ; la liste complète (6 Mo) n'est chargée que pour chercher
 let toutes = false, liste; const json = async u => (await fetch(u)).json(), cities = () => toutes ? liste ||= json('data/cities.json') : json('data/villes-fuseaux.json');

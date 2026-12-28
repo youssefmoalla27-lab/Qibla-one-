@@ -2,7 +2,7 @@
 // Installer d'abord l'APK d'essai : cd android && ./gradlew installDebug, puis : node test/android.js
 const { execFileSync } = require('child_process'), http = require('http'), fs = require('fs'), assert = require('assert');
 const ADB = process.env.ADB || 'adb', APP = 'fr.qiblaone.navigateur', LENT = +process.env.LENTEUR || 1, shots = process.env.SHOTS;
-const adb = (...a) => execFileSync(ADB, a, { encoding: 'utf8', timeout: 60000 * LENT, stdio: ['ignore', 'pipe', 'pipe'] }), sh = c => adb('shell', c), sleep = ms => new Promise(r => setTimeout(r, ms));
+const adb = (...a) => execFileSync(ADB, a, { encoding: 'utf8', maxBuffer: 1e8, timeout: 60000 * LENT, stdio: ['ignore', 'pipe', 'pipe'] }), sh = c => adb('shell', c), sleep = ms => new Promise(r => setTimeout(r, ms));
 const DEV = 'http://127.0.0.1:9333/json';
 async function pages() { const s = [...sh('cat /proc/net/unix').matchAll(/webview_devtools_remote_(\d+)/g)].pop(); if (!s) return []; adb('forward', 'tcp:9333', 'localabstract:' + s[0]); try { return await (await fetch(DEV)).json(); } catch { return []; } }
 async function dans(re, expr) {

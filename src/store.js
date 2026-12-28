@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), { merge } = require('./core');
 class Store {
   constructor(dir, name, defaults) {
     this.file = path.join(dir, name + '.json');
-    this.data = structuredClone(defaults);
+    this.data = JSON.parse(JSON.stringify(defaults));
     try {
       const saved = JSON.parse(fs.readFileSync(this.file, 'utf8'));
       this.data = Array.isArray(defaults) ? saved : merge(this.data, saved);

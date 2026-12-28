@@ -15,7 +15,7 @@ const load = src => new Promise(r => { const s = document.createElement('script'
 /* ───────── État ───────── */
 const files = { settings: 'reglages', history: 'historique', bookmarks: 'favoris', tracker: 'suivi' }, db = {}; let core, caps, cityList;
 const cities = async () => cityList ||= await (await fetch('/data/cities.json')).json();
-function store(key, saved) { const empty = { settings: DEFAULTS, history: [], bookmarks: [], tracker: {} }[key]; let data = structuredClone(empty); try { if (saved) { const v = JSON.parse(saved); data = Array.isArray(empty) ? v : merge(data, v); } } catch {} let t; const flush = () => { clearTimeout(t); t = 0; cmd('ecrire', { name: files[key], text: JSON.stringify(o.data) }); }; const o = { data, flush, save: () => { clearTimeout(t); t = setTimeout(flush, 300); }, pending: () => !!t }; return o; }
+function store(key, saved) { const empty = { settings: DEFAULTS, history: [], bookmarks: [], tracker: {} }[key]; let data = JSON.parse(JSON.stringify(empty)); try { if (saved) { const v = JSON.parse(saved); data = Array.isArray(empty) ? v : merge(data, v); } } catch {} let t; const flush = () => { clearTimeout(t); t = 0; cmd('ecrire', { name: files[key], text: JSON.stringify(o.data) }); }; const o = { data, flush, save: () => { clearTimeout(t); t = setTimeout(flush, 300); }, pending: () => !!t }; return o; }
 // Les vues Web recouvrent cette page : le message doit venir d'Android pour rester visible
 const toast = text => cmd('toast', { text });
 let tabs = [], active = null, panel = null, over = null, findOn = false, nid = 0; const closed = [], S = () => db.settings.data;

@@ -8,6 +8,6 @@
 .bandeau{position:fixed!important;z-index:30;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:520px;margin:auto;display:flex;align-items:center;gap:12px;background:var(--act);color:var(--on-act);border-radius:16px;padding:14px 16px}.bandeau div{flex:1}.bandeau b{display:block;font-size:17px;font-weight:600}
 .web .toast{bottom:calc(var(--nav) + 14px)}
 /* Le cadran tourné ne doit pas élargir la page */
-.web .wrap{overflow-x:clip}
+.web .wrap{overflow-x:hidden;overflow-x:clip}
 /* Les listes plein écran s'arrêtent au-dessus de la barre */
 .web #side{z-index:22;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}

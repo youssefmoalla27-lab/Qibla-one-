@@ -30,6 +30,8 @@ function fakeAndroid() {
     if (u.pathname === '/') body = body.toString().replace('<html lang="fr"', `<html lang="fr" data-phase="${look.phase}" data-mode="${look.mode}"`).replace('<script src="/assets/common.js">', '<script src="/mobile/bridge.js"></script><script src="/assets/common.js">');
     r.fulfill({ body, contentType: MIME[f.split('.').pop()], headers: { 'Content-Security-Policy': CSP } });
   });
+  // Android System WebView 91, le plus ancien essayé : ces fonctions n'y existent pas
+  await ctx.addInitScript(() => { delete window.structuredClone; delete Object.hasOwn; delete Array.prototype.at; delete String.prototype.at; delete Array.prototype.findLast; });
   const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text() + ' ' + m.location().url));
   const step = async (n, f) => { await f(); console.log('ok  ' + n); }, snap = async n => { if (shots) { await p.waitForTimeout(350); await p.screenshot({ path: `${shots}/tel-${n}.png` }); } }, log = m => p.evaluate(m => journal.filter(x => x[0] === m).map(x => x[1]), m);
   const fr = async (re) => { for (let i = 0; i < 60; i++) { for (const f of p.frames()) if (re.test(f.url()) && await (await f.frameElement()).isVisible().catch(() => false)) return f; await p.waitForTimeout(80); } throw new Error('Cadre introuvable ' + re + ' ' + p.frames().map(f => f.url()).join(' ') + ' ' + JSON.stringify(await p.evaluate(() => journal.slice(-8))) + errs.join('\n')); }, android = m => p.evaluate(m => window.android(m), m), key = d => android({ ev: 'retour', data: d || {} });
