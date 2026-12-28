@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Accueil</title><link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/pages/accueil.css"></head>
+<body>
+<header><div><p id="next"></p><h1 id="count"></h1></div><div id="date"><p id="hijri"></p><p id="greg"></p></div></header>
+<div id="ask" hidden><p>Recevoir une alerte à chaque heure de prière ?</p><button class="btn main" id="asky">Activer les rappels</button></div>
+<form id="s"><span data-i="search"></span><input type="text" autocomplete="off" spellcheck="false" aria-label="Rechercher" placeholder="Rechercher sur le Web"></form>
+<div id="sky"><svg aria-hidden="true"></svg><div id="marks"></div></div>
+<main><section id="fav" aria-label="Raccourcis"></section><section id="verse"></section></main>
+<dialog id="dlg"><form method="dialog"><h2>Nouveau raccourci</h2><label>Nom<input type="text" name="t" maxlength="40"></label><label>Adresse<input type="text" name="u" placeholder="exemple.fr"></label><p class="err small" hidden>Cette adresse n’est pas valide.</p><div><button class="btn" value="x" type="button" id="no">Annuler</button><button class="btn main" value="ok" id="yes" type="button">Ajouter</button></div></form></dialog>
+<script src="/assets/common.js"></script><script src="/pages/accueil.js"></script></body></html>

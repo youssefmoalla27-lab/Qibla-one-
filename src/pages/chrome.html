@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Qibla One</title><link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/pages/chrome.css"></head>
+<body>
+<div id="strip"><div id="tabs" role="tablist" aria-label="Onglets"></div><button class="ib" id="add" data-i="plus" title="Nouvel onglet (Ctrl+T)" aria-label="Nouvel onglet"></button><div class="drag"></div></div>
+<div id="bar">
+  <div class="nav"><button class="ib" id="back" data-i="back" title="Page précédente" aria-label="Page précédente"></button><button class="ib" id="fwd" data-i="fwd" title="Page suivante" aria-label="Page suivante"></button><button class="ib" id="reload" title="Actualiser" aria-label="Actualiser"></button><button class="ib" id="home" data-i="home" title="Accueil" aria-label="Accueil"></button></div>
+  <form id="omni" autocomplete="off"><span id="sec"></span><input id="url" type="text" spellcheck="false" placeholder="Rechercher, saisir une adresse ou une sourate" aria-label="Adresse ou recherche"><span id="zoom" hidden></span><button type="button" class="ib" id="mark" aria-label="Ajouter aux favoris" title="Ajouter aux favoris (Ctrl+D)"></button></form>
+  <button id="next" title="Horaires de prière"><b></b> <span></span></button>
+  <button class="ib" id="dl" data-i="dl" title="Téléchargements" aria-label="Téléchargements" hidden></button>
+  <button class="ib" id="menu" data-i="menu" title="Menu" aria-label="Menu"></button>
+</div>
+<div id="find" hidden><input type="text" placeholder="Rechercher dans la page" aria-label="Rechercher dans la page"><span id="cnt" class="small" role="status"></span><button class="ib" id="fp" data-i="back" title="Précédent" aria-label="Résultat précédent"></button><button class="ib" id="fn" data-i="fwd" title="Suivant" aria-label="Résultat suivant"></button><button class="ib" id="fx" data-i="close" title="Fermer" aria-label="Fermer la recherche"></button></div>
+<div id="banner" role="alert" hidden><b></b><span></span><i></i><button class="btn main" id="bdone">J’ai prié</button><button class="btn" id="bx">Fermer</button></div>
+<nav id="rail" aria-label="Outils">
+  <button data-p="coran" data-i="coran"><span>Coran</span></button><button data-p="priere" data-i="priere"><span>Prière</span></button><button data-p="qibla" data-i="qibla"><span>Qibla</span></button><button data-p="tasbih" data-i="tasbih"><span>Tasbih</span></button><button data-p="invocations" data-i="invocations"><span>Douas</span></button>
+  <i></i><button id="set" data-i="reglages"><span>Réglages</span></button>
+</nav>
+<audio id="adhan"></audio>
+<script src="/assets/common.js"></script><script src="/pages/chrome.js"></script></body></html>

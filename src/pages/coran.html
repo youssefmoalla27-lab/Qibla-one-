@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Coran</title><link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/pages/coran.css"></head>
+<body>
+<aside id="side"><div class="top"><input type="search" id="q" placeholder="Sourate, 2:255 ou un mot" aria-label="Chercher dans le Coran"><button class="ib" id="hide" data-i="close" aria-label="Fermer la liste"></button></div><div id="list"></div></aside>
+<div id="read"><div id="tools"><button class="btn" id="open" data-i="list">Sourates</button><span class="sp"></span><button class="ib" id="minus" title="Réduire le texte" aria-label="Réduire le texte">A<small>−</small></button><button class="ib" id="more" title="Agrandir le texte" aria-label="Agrandir le texte">A<small>+</small></button><button class="btn" id="tr" aria-pressed="true">Traduction</button><button class="ib" id="tab" data-i="tab" title="Ouvrir dans un onglet" aria-label="Ouvrir dans un onglet"></button></div>
+<main id="text" tabindex="-1"></main></div>
+<div id="player"><div class="ctl"><button class="ib" id="pv" data-i="prev" title="Verset précédent" aria-label="Verset précédent"></button><button id="pp" aria-label="Écouter"></button><button class="ib" id="nv" data-i="next" title="Verset suivant" aria-label="Verset suivant"></button><button class="ib" id="rep" data-i="repeat" title="Répéter ce verset" aria-label="Répéter ce verset" aria-pressed="false"></button></div><div class="info"><b id="what"></b><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position dans la sourate"></div><select id="rec" aria-label="Récitateur"></select></div>
+<audio id="au" preload="none"></audio>
+<script src="/assets/common.js"></script><script src="/pages/coran.js"></script></body></html>

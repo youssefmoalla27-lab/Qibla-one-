@@ -1,0 +1,13 @@
+/* Version Web : barre du bas, adaptée aux bords arrondis de l'iPhone */
+:root{--nav:calc(58px + env(safe-area-inset-bottom))}
+.web body{padding-bottom:var(--nav);-webkit-text-size-adjust:100%}.web .pasweb,html:not(.web) .queweb{display:none!important}
+.web #s{display:flex}.web .wrap{padding-top:max(22px,env(safe-area-inset-top))}
+.onglets{position:fixed!important;z-index:20;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:flex;justify-content:center;background:var(--frame);border-top:1px solid var(--tint)}
+.onglets>*{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--ink);text-decoration:none}.onglets .ico{width:24px;height:24px}.onglets [aria-current]{color:var(--act);font-weight:600}
+.plus{position:fixed!important;z-index:21;right:10px;bottom:calc(var(--nav) + 8px);background:var(--card);border-radius:16px;padding:8px;min-width:210px;box-shadow:0 10px 34px rgba(5,10,30,.35)}.plus a{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 14px;border-radius:10px;color:var(--ink);text-decoration:none}.plus a[aria-current]{color:var(--act);font-weight:600}.plus a:active{background:var(--soft)}
+.bandeau{position:fixed!important;z-index:30;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:520px;margin:auto;display:flex;align-items:center;gap:12px;background:var(--act);color:var(--on-act);border-radius:16px;padding:14px 16px}.bandeau div{flex:1}.bandeau b{display:block;font-size:17px;font-weight:600}
+.web .toast{bottom:calc(var(--nav) + 14px)}
+/* Le cadran tourné ne doit pas élargir la page */
+.web .wrap{overflow-x:clip}
+/* Les listes plein écran s'arrêtent au-dessus de la barre */
+.web #side{z-index:22;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}

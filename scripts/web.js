@@ -1,0 +1,21 @@
+// Fabrique la version Web (iPhone, et tout navigateur) dans site/. Les adresses sont relatives : elle marche dans un sous-dossier.
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), root = path.join(__dirname, '..'), src = path.join(root, 'src'), out = path.join(root, 'site');
+const PAGES = ['accueil', 'coran', 'priere', 'qibla', 'tasbih', 'invocations', 'reglages'], rd = f => fs.readFileSync(path.join(src, f), 'utf8'), wr = (f, d) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, d); };
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://www.mp3quran.net; media-src 'self' https://cdn.mp3quran.net; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'";
+fs.rmSync(out, { recursive: true, force: true });
+require('esbuild').buildSync({ entryPoints: [path.join(src, 'web/app.js')], bundle: true, minify: true, format: 'iife', target: 'safari15', charset: 'utf8', outfile: path.join(out, 'app.js') });
+const rel = s => s.replace(/(["'(])\/(assets|pages|data)\//g, '$1$2/');
+const tete = `<meta name="viewport" content="width=device-width,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="theme-color" content="#0d1530"><meta name="description" content="Horaires de prière, Coran, qibla, tasbih et invocations. Fonctionne hors connexion."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Qibla One"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icones/apple-180.png"><link rel="icon" href="icones/favicon-32.png"><script src="app.js"></script>`;
+for (const p of PAGES) {
+  let t = rel(rd(`pages/${p}.html`)).replace(/<meta name="viewport"[^>]*>/, tete).replace('</head>', '<link rel="stylesheet" href="assets/web.css"></head>').replace('<body', `<body data-page="${p}"`).replace(/<title>(.*?)<\/title>/, (_, x) => `<title>${p === 'accueil' ? 'Qibla One' : x + ' · Qibla One'}</title>`);
+  wr(p === 'accueil' ? 'index.html' : p + '.html', t); for (const e of ['js', 'css']) { const f = `pages/${p}.${e}`; if (fs.existsSync(path.join(src, f))) wr(f, rel(rd(f))); }
+}
+wr('assets/base.css', rd('assets/base.css').replace(/\/assets\/fonts\//g, 'fonts/')); wr('assets/common.js', rd('assets/common.js')); wr('assets/web.css', rd('web/web.css')); fs.cpSync(path.join(src, 'assets/fonts'), path.join(out, 'assets/fonts'), { recursive: true }); fs.cpSync(path.join(src, 'web/icones'), path.join(out, 'icones'), { recursive: true });
+for (const f of ['quran.json', 'reciters.json', 'cities.json']) fs.copyFileSync(path.join(src, 'data', f), (fs.mkdirSync(path.join(out, 'data'), { recursive: true }), path.join(out, 'data', f)));
+const vu = new Set(), cities = JSON.parse(rd('data/cities.json')); wr('data/villes-fuseaux.json', JSON.stringify(cities.filter(c => (c[0] === 'Paris' && c[1] === 'FR') || !vu.has(c[4]) && vu.add(c[4]))));
+wr('manifest.webmanifest', JSON.stringify({ name: 'Qibla One', short_name: 'Qibla One', lang: 'fr', start_url: './', scope: './', display: 'standalone', background_color: '#0d1530', theme_color: '#0d1530', description: 'Horaires de prière, Coran, qibla, tasbih et invocations.', icons: [{ src: 'icones/192.png', sizes: '192x192', type: 'image/png' }, { src: 'icones/512.png', sizes: '512x512', type: 'image/png' }, { src: 'icones/masque-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] })); wr('.nojekyll', '');
+const files = []; (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p) : files.push(p); } })(out);
+const sum = crypto.createHash('sha256'); for (const f of files.sort()) sum.update(fs.readFileSync(f));
+const cache = ['./', ...files.map(f => path.relative(out, f).split(path.sep).join('/')).filter(f => !/^(index\.html|\.nojekyll|data\/cities\.json)$/.test(f))];
+wr('sw.js', rd('web/sw.js').replace('__VERSION__', 'qibla-one-' + sum.digest('hex').slice(0, 12)).replace('__FICHIERS__', JSON.stringify(cache)));
+console.log(`Version Web prête : ${files.length + 1} fichiers`);

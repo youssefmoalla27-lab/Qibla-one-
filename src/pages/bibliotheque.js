@@ -1,0 +1,14 @@
+let o = new URLSearchParams(location.search).get('o') || 'favoris', L;
+const sz = b => b > 1e9 ? (b / 1e9).toFixed(1) + ' Go' : b > 1e6 ? (b / 1e6).toFixed(1) + ' Mo' : Math.ceil(b / 1e3) + ' Ko', norm = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const rm = (label, f) => h('button.ib', { 'aria-label': label, title: label, onclick: async () => { await f(); load(); } }, icon('close'));
+function draw() {
+  $$('.seg button').forEach(b => { b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', b.dataset.o === o); }); const k = norm($('#q').value), ok = x => !k || norm((x.title || x.name || '') + x.url).includes(k); $('#cl').hidden = o !== 'historique' || !L.history.length;
+  const link = x => h('a', { href: x.url }, h('b', {}, x.title || x.url), h('small', {}, x.url)), out = [];
+  if (o === 'favoris') out.push(...L.bookmarks.filter(ok).map(x => h('div.i', {}, icon('star'), link(x), rm('Retirer', () => call('removeBookmark', x.url)))));
+  if (o === 'historique') { let day = ''; for (const x of L.history.filter(ok).slice(0, 500)) { const d = new Date(x.at).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); if (d !== day) out.push(h('div.d', {}, day = d)); out.push(h('div.i', {}, h('time', {}, new Date(x.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })), link(x), rm('Supprimer', () => call('removeHistory', x.url)))); } }
+  if (o === 'telechargements') out.push(...L.downloads.filter(ok).map(x => { const p = x.state === 'progressing'; return h('div.i', {}, icon('dl'), h('div', {}, h('b', {}, x.name), h('small', {}, p ? `${sz(x.got)}${x.total ? ' sur ' + sz(x.total) : ''}` : x.state === 'completed' ? sz(x.got) : x.state === 'cancelled' ? 'Annulé' : 'Échec du téléchargement')), p ? h('button.btn', { onclick: () => call('download', x.id, 'cancel') }, 'Annuler') : x.state === 'completed' && [h('button.btn', { onclick: () => call('download', x.id, 'open') }, 'Ouvrir'), qibla.platform !== 'android' && h('button.btn', { onclick: () => call('download', x.id, 'show') }, 'Afficher le dossier')]); }));
+  $('#l').replaceChildren(...(out.length ? out : [h('p.e', {}, k ? 'Aucun résultat.' : { favoris: 'Aucun favori. Cliquez sur l’étoile de la barre d’adresse pour garder une page ici.', historique: 'L’historique est vide.', telechargements: 'Aucun téléchargement.' }[o])]));
+}
+const load = async () => { L = await call('library'); draw(); };
+$$('.seg button').forEach(b => b.onclick = () => { o = b.dataset.o; draw(); }); $('#q').oninput = draw; $('#cl').onclick = async e => { const b = e.currentTarget; if (b.dataset.ok) { await call('removeHistory'); delete b.dataset.ok; b.textContent = 'Tout effacer'; load(); } else { b.dataset.ok = 1; b.textContent = 'Confirmer l’effacement'; } };
+on('downloads', d => { if (L) { L.downloads = d; if (o === 'telechargements') draw(); } }); on('library', load); load();

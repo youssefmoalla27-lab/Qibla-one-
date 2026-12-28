@@ -1,0 +1,92 @@
+{
+  "name": "qibla-one",
+  "productName": "Qibla One",
+  "version": "1.0.0",
+  "description": "Qibla One : navigateur, horaires de prière, Coran et qibla pour PC, Android et iPhone",
+  "author": "Qibla One",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "data": "node scripts/build-data.js",
+    "test": "node --test test/unit.test.js",
+    "test:e2e": "electron test/e2e.js",
+    "dist:win": "electron-builder --win zip --x64",
+    "dist:linux": "electron-builder --linux AppImage --x64",
+    "dist:mac": "electron-builder --mac dmg",
+    "mobile": "node scripts/mobile.js",
+    "test:mobile": "node test/mobile.js",
+    "dist:android": "npm run mobile && cd android && ./gradlew assembleRelease",
+    "test:android": "node test/android.js",
+    "icones": "node scripts/icones.js",
+    "web": "node scripts/web.js",
+    "test:web": "node test/web.js",
+    "test:iphone": "node test/iphone.js"
+  },
+  "dependencies": {
+    "adhan": "^4.4.6"
+  },
+  "devDependencies": {
+    "@fontsource-variable/readex-pro": "^6.0.1",
+    "@fontsource/amiri": "^6.0.0",
+    "@fontsource/amiri-quran": "^6.0.0",
+    "all-the-cities": "^3.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "geomagnetism": "^0.2.0",
+    "resedit": "^3.1.1",
+    "tz-lookup": "^6.1.25"
+  },
+  "build": {
+    "appId": "fr.qiblaone.navigateur",
+    "productName": "Qibla One",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!src/mobile/**",
+      "!src/pages/mobile.*",
+      "!src/web/**"
+    ],
+    "electronLanguages": [
+      "fr",
+      "en-US",
+      "ar"
+    ],
+    "afterPack": "build/after-pack.js",
+    "artifactName": "Qibla-One-${version}-${os}-${arch}.${ext}",
+    "protocols": [
+      {
+        "name": "Web",
+        "schemes": [
+          "http",
+          "https"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Network",
+      "maintainer": "Qibla One",
+      "mimeTypes": [
+        "x-scheme-handler/http",
+        "x-scheme-handler/https"
+      ],
+      "syncDesktopName": true
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png"
+    },
+    "publish": null
+  },
+  "desktopName": "qibla-one.desktop"
+}

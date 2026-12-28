@@ -1,0 +1,5 @@
+const P = new URLSearchParams(location.search), u = P.get('u') || '', c = P.get('c'); let host = ''; try { host = new URL(u).hostname; } catch {}
+$('#t').textContent = 'Ce site est bloqué'; $('#d').textContent = { adult: 'Il figure parmi les sites pour adultes.', gambling: 'Il propose des jeux d’argent ou des paris.', ads: 'Il figure parmi les régies publicitaires, les pisteurs ou les sites malveillants connus.', custom: 'Il fait partie de votre liste de sites bloqués.' }[c] || 'Il est bloqué par le filtrage.'; $('#u').textContent = host;
+$('#b').append(h('button.btn.main', { onclick: () => call('open', 'qibla://accueil/') }, 'Retour à l’accueil'), h('button.btn', { onclick: () => call('open', 'qibla://reglages/', { tab: true }) }, 'Réglages du filtrage'));
+// Les listes de pisteurs contiennent des faux positifs : on peut passer outre, sauf si le filtrage est verrouillé
+if (c === 'ads' && /^https?:/.test(u)) $('#b').append(h('button.btn', { onclick: async () => { try { await call('allowOnce', u); call('open', u); } catch { toast('Le filtrage est verrouillé. Saisissez le code dans les réglages.'); } } }, 'Continuer quand même'));

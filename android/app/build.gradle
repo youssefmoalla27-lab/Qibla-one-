@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+def version = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json')).version
+def (ma, mi, pa) = version.tokenize('.')*.toInteger()
+// Clé de signature : fichier local, jamais publié
+def cle = new Properties(), f = rootProject.file('cle.properties')
+if (f.exists()) f.withInputStream { cle.load(it) }
+
+android {
+    namespace 'fr.qiblaone.navigateur'
+    compileSdk 36
+    defaultConfig { applicationId 'fr.qiblaone.navigateur'; minSdk 26; targetSdk 36; versionCode ma * 10000 + mi * 100 + pa; versionName version }
+    signingConfigs { qibla { if (cle.storeFile) { storeFile rootProject.file(cle.storeFile); storePassword cle.storePassword; keyAlias cle.keyAlias; keyPassword cle.keyPassword } } }
+    buildTypes { release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); signingConfig cle.storeFile ? signingConfigs.qibla : signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation 'androidx.webkit:webkit:1.14.0'; implementation 'androidx.core:core:1.16.0' }

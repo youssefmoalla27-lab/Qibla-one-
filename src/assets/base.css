@@ -1,0 +1,39 @@
+@font-face{font-family:Readex;src:url(/assets/fonts/readex-pro-latin-wght-normal.woff2);font-weight:160 700;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:Readex;src:url(/assets/fonts/readex-pro-latin-ext-wght-normal.woff2);font-weight:160 700;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF}
+@font-face{font-family:Readex;src:url(/assets/fonts/readex-pro-arabic-wght-normal.woff2);font-weight:160 700;unicode-range:U+600-6FF}
+@font-face{font-family:Amiri;src:url(/assets/fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Amiri;src:url(/assets/fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:AmiriQ;src:url(/assets/fonts/amiri-quran-arabic-400-normal.woff2)}
+/* Le ciel de chaque période de prière */
+:root,[data-phase=matin]{--sky1:#9ccbe6;--sky2:#d3e8f0;--sky3:#f8ecd6;--ground:#e4ece9;--frame:#cbe1ec}
+[data-phase=zenith]{--sky1:#73b4df;--sky2:#b5daee;--sky3:#e9f4f6;--ground:#e3ecea;--frame:#b9d9eb}
+[data-phase=apresmidi]{--sky1:#a3c4d3;--sky2:#e3dabf;--sky3:#f4c88b;--ground:#f1e8d8;--frame:#e0dcc8}
+[data-phase=crepuscule]{--sky1:#2a2050;--sky2:#7b3a63;--sky3:#dc7050;--ground:#1d1836;--frame:#2e2350}
+[data-phase=nuit]{--sky1:#0a1129;--sky2:#142048;--sky3:#27376f;--ground:#0c1226;--frame:#0d1530}
+[data-phase=aube]{--sky1:#1a2853;--sky2:#5a5a8d;--sky3:#e0a28e;--ground:#151e3d;--frame:#1f2d58}
+:root,[data-mode=light]{color-scheme:light;--page:#f6f8f7;--card:#fff;--soft:#e9efee;--ink:#12283a;--ink2:#4b6070;--line:#d3dddf;--act:#0a7a3c;--on-act:#fff;--sun:#d9760f;--tint:rgba(18,40,58,.08);--glass:rgba(255,255,255,.62);--bad:#a5321f;--mark:#fdeecb}
+[data-mode=dark]{color-scheme:dark;--page:#10172e;--card:#18213f;--soft:#202b4f;--ink:#ecf0fc;--ink2:#a9b4d6;--line:#2d3961;--act:#3ddc84;--on-act:#04210f;--sun:#ffc877;--tint:rgba(236,240,252,.1);--glass:rgba(236,240,252,.13);--bad:#ff9c86;--mark:#33315a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
+html,body{margin:0;height:100%}
+::placeholder{color:var(--ink2);opacity:1}
+body{font:400 15px/1.5 Readex,system-ui,sans-serif;color:var(--ink);background:var(--page);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance}h2{font-size:18px;font-weight:600;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--act)}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:7px 16px;border-radius:9px;background:var(--soft);font-weight:500;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--line)}.btn.main{background:var(--act);color:var(--on-act)}.btn.main:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:default}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;flex:none}.ib:hover{background:var(--tint)}.ib:disabled{opacity:.32;background:none;cursor:default}.ib[aria-pressed=true]{color:var(--act)}
+input[type=text],input[type=search],input[type=password],input[type=number],select{min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);max-width:100%}
+.muted{color:var(--ink2)}.small{font-size:13px}.ar{font-family:Amiri,serif;direction:rtl}.q{font-family:AmiriQ,Amiri,serif;direction:rtl}
+.wrap{max-width:860px;margin:0 auto;padding:36px 28px 60px}
+.err{color:var(--bad)}
+@media(max-width:520px){.wrap{padding:22px 18px 40px}h1{font-size:23px}}
+/* Téléphone */
+.mobile body{-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}.mobile .ib{min-width:42px;height:42px}.mobile .btn{min-height:44px}.mobile input,.mobile select,.mobile textarea{font-size:16px;min-height:46px}.mobile input[type=checkbox]{min-height:0}.mobile .pc,html:not(.mobile) .tel{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--page);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw}.toast.on{opacity:1;transform:translate(-50%,0)}

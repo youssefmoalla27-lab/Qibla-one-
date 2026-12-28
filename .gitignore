@@ -1,0 +1,12 @@
+node_modules/
+dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
+android/cle.properties
+*.jks
+*.keystore
+src/mobile/app.bundle.js
+site/
