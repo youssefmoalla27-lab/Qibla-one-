@@ -43,5 +43,5 @@ if (qibla.platform === 'android') {
   call('reminders').then(asked); $('#asky').onclick = async () => asked(await call('askReminders'));
 }
 if (qibla.platform === 'web') call('installTip').then(t => { if (!t) return; $('#ask p').textContent = t; $('#asky').textContent = 'Compris'; $('#ask').hidden = false; draw(); $('#asky').onclick = () => { call('installSeen'); $('#ask').hidden = true; draw(); }; });
-on('prayer', load); on('settings', load); addEventListener('resize', draw); setInterval(clock, 1000); setInterval(draw, 60000);
+on('prayer', load); on('settings', load); new ResizeObserver(draw).observe($('#sky')); setInterval(clock, 1000); setInterval(draw, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); }); load();

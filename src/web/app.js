@@ -31,7 +31,7 @@ function bandeau(titre, texte) { document.querySelector('.bandeau')?.remove(); c
 let cap = false, vu = false; let ecart = 0;
 function orientation(e) {
   let deg; if (typeof e.webkitCompassHeading === 'number' && e.webkitCompassHeading >= 0) deg = e.webkitCompassHeading; else if (e.absolute && e.alpha != null) deg = 360 - e.alpha; else return;
-  vu = true; const a = screen.orientation?.angle ?? window.orientation ?? 0;
+  vu = true; const a = window.orientation ?? screen.orientation?.angle ?? 0;
   if (cap) emit('cap', { deg: (deg + a + ecart + 720) % 360, ok: !(e.webkitCompassAccuracy < 0 || e.webkitCompassAccuracy > 25) });
 }
 function ecouter() {
